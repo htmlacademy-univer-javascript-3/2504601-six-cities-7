@@ -26,7 +26,9 @@ function OfferPage({offers, reviews}: OfferPageProps): JSX.Element {
   }
 
   const {title, type, price, rating, isPremium, isFavorite, images, bedrooms, maxAdults, goods, host, description, city} = offer;
-  const nearOffers = offers.filter((item) => item.id !== offer.id).slice(0, NEAR_OFFERS_COUNT);
+  const nearOffers = offers
+    .filter((item) => item.id !== offer.id && item.city.name === city.name)
+    .slice(0, NEAR_OFFERS_COUNT);
 
   return (
     <div className="page">
