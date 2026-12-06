@@ -2,24 +2,32 @@ import type {JSX} from 'react';
 import {Link, useParams} from 'react-router-dom';
 import classNames from 'classnames';
 import {AppRoute} from '../../const';
-import {Offer} from '../../types/offer';
 import OfferList from '../../components/offer-list/offer-list';
 import ReviewForm from '../../components/review-form/review-form';
 import NotFoundPage from '../not-found-page/not-found-page';
 import {Review} from '../../types/review';
 import ReviewList from '../../components/review-list/review-list';
 import Map from '../../components/map/map';
+import {useAppSelector} from '../../hooks';
+import Spinner from '../../components/spinner/spinner';
+import {Offer} from '../../types/offer';
 
 type OfferPageProps = {
-  offers: Offer[];
   reviews: Review[];
 };
 
 const NEAR_OFFERS_COUNT = 3;
 
-function OfferPage({offers, reviews}: OfferPageProps): JSX.Element {
+function OfferPage({reviews}: OfferPageProps): JSX.Element {
   const {id} = useParams();
-  const offer = offers.find((item) => item.id === id);
+  const offers = useAppSelector((state) => state.offers);
+  const isOffersLoading = useAppSelector((state) => state.isOffersLoading);
+
+  if (isOffersLoading) {
+    return <Spinner />;
+  }
+
+  const offer = offers.find((item) => item.id === id) as Offer | undefined;
 
   if (!offer) {
     return <NotFoundPage />;
@@ -130,9 +138,7 @@ function OfferPage({offers, reviews}: OfferPageProps): JSX.Element {
                   {host.isPro && <span className="offer__user-status">Pro</span>}
                 </div>
                 <div className="offer__description">
-                  {description.map((paragraph) => (
-                    <p className="offer__text" key={paragraph}>{paragraph}</p>
-                  ))}
+                  <p className="offer__text">{description}</p>
                 </div>
               </div>
               <section className="offer__reviews reviews">

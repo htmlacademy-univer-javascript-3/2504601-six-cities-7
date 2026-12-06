@@ -4,7 +4,7 @@ export type Host = {
   isPro: boolean;
 };
 
-export type Offer = {
+export type OfferPreview = {
   id: string;
   title: string;
   type: string;
@@ -15,12 +15,15 @@ export type Offer = {
   city: City;
   location: Location;
   previewImage: string;
-  images: string[];
+};
+
+export type Offer = OfferPreview & {
+  description: string;
   bedrooms: number;
   maxAdults: number;
   goods: string[];
   host: Host;
-  description: string[];
+  images: string[];
 };
 
 export type PlaceCardType = 'cities' | 'near-places' | 'favorites';
