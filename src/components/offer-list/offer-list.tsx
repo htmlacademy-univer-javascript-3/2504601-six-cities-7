@@ -1,9 +1,9 @@
 import type {JSX} from 'react';
-import {Offer, PlaceCardType} from '../../types/offer';
+import {OfferPreview, PlaceCardType} from '../../types/offer';
 import PlaceCard from '../place-card/place-card';
 
 type OfferListProps = {
-  offers: Offer[];
+  offers: OfferPreview[];
   cardType: PlaceCardType;
   onOfferHover?: (id: string | null) => void;
 };

@@ -12,11 +12,13 @@ import Map from '../../components/map/map';
 import {SortType} from '../../const';
 import {sortOffers} from '../../utils';
 import SortOptions from '../../components/sort-options/sort-options';
+import Spinner from '../../components/spinner/spinner';
 
 function MainPage(): JSX.Element {
   const dispatch = useAppDispatch();
   const city = useAppSelector((state) => state.city);
   const offers = useAppSelector((state) => state.offers);
+  const isOffersLoading = useAppSelector((state) => state.isOffersLoading);
 
   const [sortType, setSortType] = useState<SortType>(SortType.Popular);
   const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
@@ -28,6 +30,10 @@ function MainPage(): JSX.Element {
   const handleCityClick = (selectedCity: City) => {
     dispatch(changeCity(selectedCity));
   };
+
+  if (isOffersLoading) {
+    return <Spinner />;
+  }
 
   return (
     <div className="page page--gray page--main">

@@ -1,16 +1,19 @@
 import {createReducer} from '@reduxjs/toolkit';
 import {CITIES} from '../mocks/cities';
-import {City, Offer} from '../types/offer';
-import {changeCity, fillOffers} from './action';
+import {City, OfferPreview} from '../types/offer';
+import {changeCity} from './action';
+import {fetchOffers} from './api-actions';
 
 type InitialState = {
   city: City;
-  offers: Offer[];
+  offers: OfferPreview[];
+  isOffersLoading: boolean;
 };
 
 const initialState: InitialState = {
   city: CITIES[0], // Paris
   offers: [],
+  isOffersLoading: true,
 };
 
 export const reducer = createReducer(initialState, (builder) => {
@@ -18,7 +21,14 @@ export const reducer = createReducer(initialState, (builder) => {
     .addCase(changeCity, (state, action) => {
       state.city = action.payload;
     })
-    .addCase(fillOffers, (state, action) => {
+    .addCase(fetchOffers.pending, (state) => {
+      state.isOffersLoading = true;
+    })
+    .addCase(fetchOffers.fulfilled, (state, action) => {
       state.offers = action.payload;
+      state.isOffersLoading = false;
+    })
+    .addCase(fetchOffers.rejected, (state) => {
+      state.isOffersLoading = false;
     });
 });

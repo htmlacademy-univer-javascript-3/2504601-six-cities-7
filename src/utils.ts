@@ -1,7 +1,7 @@
 import {SortType} from './const';
-import {Offer} from './types/offer';
+import {OfferPreview} from './types/offer';
 
-export const sortOffers = (offers: Offer[], sortType: SortType): Offer[] => {
+export const sortOffers = (offers: OfferPreview[], sortType: SortType): OfferPreview[] => {
   switch (sortType) {
     case SortType.PriceLowToHigh:
       return offers.slice().sort((a, b) => a.price - b.price);

@@ -2,10 +2,10 @@ import type {JSX} from 'react';
 import {Link, generatePath} from 'react-router-dom';
 import classNames from 'classnames';
 import {AppRoute} from '../../const';
-import {Offer, PlaceCardType} from '../../types/offer';
+import {OfferPreview, PlaceCardType} from '../../types/offer';
 
 type PlaceCardProps = {
-  offer: Offer;
+  offer: OfferPreview;
   cardType: PlaceCardType;
   onMouseEnter?: (id: string) => void;
   onMouseLeave?: () => void;
