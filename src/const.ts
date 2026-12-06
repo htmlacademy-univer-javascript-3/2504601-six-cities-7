@@ -3,6 +3,7 @@ export enum AppRoute {
   Login = '/login',
   Favorites = '/favorites',
   Offer = '/offer/:id',
+  NotFound = '/404',
 }
 
 export enum AuthorizationStatus {
@@ -25,6 +26,13 @@ export const REQUEST_TIMEOUT = 5000;
 
 export enum APIRoute {
   Offers = '/offers',
+  Comments = '/comments',
   Login = '/login',
   Logout = '/logout',
+}
+
+export enum OfferStatus {
+  Loading = 'LOADING',
+  Ready = 'READY',
+  Failed = 'FAILED',
 }
