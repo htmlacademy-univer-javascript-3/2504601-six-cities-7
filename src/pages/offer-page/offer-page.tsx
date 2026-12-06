@@ -1,9 +1,12 @@
-import {useEffect, type JSX} from 'react';
+import {useEffect, useMemo, type JSX} from 'react';
+import {
+  getAuthorizationStatus, getNearbyOffers, getOffer, getOfferStatus, getReviews
+} from '../../store/selectors';
 import {Navigate, useParams} from 'react-router-dom';
 import classNames from 'classnames';
 import {AppRoute, AuthorizationStatus, OfferStatus} from '../../const';
 import {useAppDispatch, useAppSelector} from '../../hooks';
-import {dropOffer} from '../../store/action';
+import {dropOffer} from '../../store/offer-process';
 import {fetchNearbyOffers, fetchOffer, fetchReviews} from '../../store/api-actions';
 import Header from '../../components/header/header';
 import OfferList from '../../components/offer-list/offer-list';
@@ -18,11 +21,13 @@ function OfferPage(): JSX.Element {
   const {id} = useParams();
   const dispatch = useAppDispatch();
 
-  const offer = useAppSelector((state) => state.offer);
-  const offerStatus = useAppSelector((state) => state.offerStatus);
-  const nearbyOffers = useAppSelector((state) => state.nearbyOffers);
-  const reviews = useAppSelector((state) => state.reviews);
-  const authorizationStatus = useAppSelector((state) => state.authorizationStatus);
+  const offer = useAppSelector(getOffer);
+  const offerStatus = useAppSelector(getOfferStatus);
+  const nearbyOffers = useAppSelector(getNearbyOffers);
+  const reviews = useAppSelector(getReviews);
+  const authorizationStatus = useAppSelector(getAuthorizationStatus);
+
+  const nearOffers = useMemo(() => nearbyOffers.slice(0, NEAR_OFFERS_COUNT), [nearbyOffers]);
 
   useEffect(() => {
     if (id) {
@@ -45,8 +50,6 @@ function OfferPage(): JSX.Element {
   }
 
   const {title, type, price, rating, isPremium, isFavorite, images, bedrooms, maxAdults, goods, host, description, city} = offer;
-
-  const nearOffers = nearbyOffers.slice(0, NEAR_OFFERS_COUNT);
 
   return (
     <div className="page">

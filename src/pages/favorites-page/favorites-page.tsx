@@ -3,11 +3,15 @@ import {AppRoute} from '../../const';
 import OfferList from '../../components/offer-list/offer-list';
 import {useAppSelector} from '../../hooks';
 import Header from '../../components/header/header';
+import {useMemo, type JSX} from 'react';
+import {getFavoriteOffers} from '../../store/selectors';
 
 function FavoritesPage(): JSX.Element {
-  const offers = useAppSelector((state) => state.offers);
-  const favoriteOffers = offers.filter((offer) => offer.isFavorite);
-  const cities = Array.from(new Set(favoriteOffers.map((offer) => offer.city.name)));
+  const favoriteOffers = useAppSelector(getFavoriteOffers);
+  const cities = useMemo(
+    () => Array.from(new Set(favoriteOffers.map((offer) => offer.city.name))),
+    [favoriteOffers]
+  );
 
   return (
     <div className="page">

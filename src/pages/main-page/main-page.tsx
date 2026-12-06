@@ -1,38 +1,30 @@
-import {useState, type JSX} from 'react';
+import {useCallback, type JSX} from 'react';
 import classNames from 'classnames';
 import {CITIES} from '../../mocks/cities';
 import {useAppDispatch, useAppSelector} from '../../hooks';
-import {changeCity} from '../../store/action';
+import {changeCity} from '../../store/app-process';
+import {getCity, getCityOffers, getOffersLoadingStatus} from '../../store/selectors';
 import {City} from '../../types/offer';
-import CityList from '../../components/city-list/city-list';
-import OfferList from '../../components/offer-list/offer-list';
-import Map from '../../components/map/map';
-import {SortType} from '../../const';
-import {sortOffers} from '../../utils';
-import SortOptions from '../../components/sort-options/sort-options';
-import Spinner from '../../components/spinner/spinner';
 import Header from '../../components/header/header';
+import CityList from '../../components/city-list/city-list';
+import CitiesPlaces from '../../components/cities-places/cities-places';
+import Spinner from '../../components/spinner/spinner';
 
 function MainPage(): JSX.Element {
   const dispatch = useAppDispatch();
-  const city = useAppSelector((state) => state.city);
-  const offers = useAppSelector((state) => state.offers);
-  const isOffersLoading = useAppSelector((state) => state.isOffersLoading);
+  const city = useAppSelector(getCity);
+  const cityOffers = useAppSelector(getCityOffers);
+  const isOffersLoading = useAppSelector(getOffersLoadingStatus);
 
-  const [sortType, setSortType] = useState<SortType>(SortType.Popular);
-  const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
-
-  const cityOffers = offers.filter((offer) => offer.city.name === city.name);
-  const sortedOffers = sortOffers(cityOffers, sortType);
-  const isEmpty = cityOffers.length === 0;
-
-  const handleCityClick = (selectedCity: City) => {
+  const handleCityClick = useCallback((selectedCity: City) => {
     dispatch(changeCity(selectedCity));
-  };
+  }, [dispatch]);
 
   if (isOffersLoading) {
     return <Spinner />;
   }
+
+  const isEmpty = cityOffers.length === 0;
 
   return (
     <div className="page page--gray page--main">
@@ -48,36 +40,18 @@ function MainPage(): JSX.Element {
         <div className="cities">
           <div className={classNames('cities__places-container', {'cities__places-container--empty': isEmpty}, 'container')}>
             {isEmpty ? (
-              <section className="cities__no-places">
-                <div className="cities__status-wrapper tabs__content">
-                  <b className="cities__status">No places to stay available</b>
-                  <p className="cities__status-description">We could not find any property available at the moment in {city.name}</p>
-                </div>
-              </section>
+              <>
+                <section className="cities__no-places">
+                  <div className="cities__status-wrapper tabs__content">
+                    <b className="cities__status">No places to stay available</b>
+                    <p className="cities__status-description">We could not find any property available at the moment in {city.name}</p>
+                  </div>
+                </section>
+                <div className="cities__right-section"></div>
+              </>
             ) : (
-              <section className="cities__places places">
-                <h2 className="visually-hidden">Places</h2>
-                <b className="places__found">{cityOffers.length} places to stay in {city.name}</b>
-                <SortOptions currentSort={sortType} onSortChange={setSortType} />
-                <div className="cities__places-list places__list tabs__content">
-                  <OfferList
-                    offers={sortedOffers}
-                    cardType="cities"
-                    onOfferHover={setActiveOfferId}
-                  />
-                </div>
-              </section>
+              <CitiesPlaces key={city.name} city={city} offers={cityOffers} />
             )}
-            <div className="cities__right-section">
-              {!isEmpty && (
-                <Map
-                  className="cities__map"
-                  city={city}
-                  offers={cityOffers}
-                  selectedOfferId={activeOfferId}
-                />
-              )}
-            </div>
           </div>
         </div>
       </main>

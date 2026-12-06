@@ -1,4 +1,4 @@
-import type {JSX} from 'react';
+import {memo, type JSX} from 'react';
 import {OfferPreview, PlaceCardType} from '../../types/offer';
 import PlaceCard from '../place-card/place-card';
 
@@ -12,16 +12,12 @@ function OfferList({offers, cardType, onOfferHover}: OfferListProps): JSX.Elemen
   return (
     <>
       {offers.map((offer) => (
-        <PlaceCard
-          key={offer.id}
-          offer={offer}
-          cardType={cardType}
-          onMouseEnter={(id) => onOfferHover?.(id)}
-          onMouseLeave={() => onOfferHover?.(null)}
-        />
+        <PlaceCard key={offer.id} offer={offer} cardType={cardType} onHover={onOfferHover} />
       ))}
     </>
   );
 }
 
-export default OfferList;
+const MemoizedOfferList = memo(OfferList);
+
+export default MemoizedOfferList;

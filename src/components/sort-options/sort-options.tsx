@@ -1,4 +1,4 @@
-import {useState, type JSX} from 'react';
+import {useState, type JSX, memo} from 'react';
 import classNames from 'classnames';
 import {SortType} from '../../const';
 
@@ -49,4 +49,6 @@ function SortOptions({currentSort, onSortChange}: SortOptionsProps): JSX.Element
   );
 }
 
-export default SortOptions;
+const MemoizedSortOptions = memo(SortOptions);
+
+export default MemoizedSortOptions;

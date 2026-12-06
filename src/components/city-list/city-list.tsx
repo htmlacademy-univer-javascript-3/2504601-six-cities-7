@@ -1,4 +1,4 @@
-import type {JSX} from 'react';
+import {JSX, memo} from 'react';
 import classNames from 'classnames';
 import {City} from '../../types/offer';
 
@@ -33,4 +33,6 @@ function CityList({cities, activeCity, onCityClick}: CityListProps): JSX.Element
   );
 }
 
-export default CityList;
+const MemoizedCityList = memo(CityList);
+
+export default MemoizedCityList;

@@ -36,3 +36,10 @@ export enum OfferStatus {
   Ready = 'READY',
   Failed = 'FAILED',
 }
+
+export enum NameSpace {
+  App = 'APP',
+  Data = 'DATA',
+  Offer = 'OFFER',
+  User = 'USER',
+}

@@ -1,9 +1,10 @@
-import type {JSX} from 'react';
+import {JSX, memo} from 'react';
 import {Link} from 'react-router-dom';
 import classNames from 'classnames';
 import {AppRoute, AuthorizationStatus} from '../../const';
 import {useAppDispatch, useAppSelector} from '../../hooks';
 import {logout} from '../../store/api-actions';
+import {getAuthorizationStatus, getFavoriteCount, getUser} from '../../store/selectors';
 
 type HeaderProps = {
   isLogoActive?: boolean;
@@ -11,10 +12,9 @@ type HeaderProps = {
 
 function Header({isLogoActive = false}: HeaderProps): JSX.Element {
   const dispatch = useAppDispatch();
-  const authorizationStatus = useAppSelector((state) => state.authorizationStatus);
-  const user = useAppSelector((state) => state.user);
-  const favoriteCount = useAppSelector((state) => state.offers.filter((offer) => offer.isFavorite).length);
-
+  const authorizationStatus = useAppSelector(getAuthorizationStatus);
+  const user = useAppSelector(getUser);
+  const favoriteCount = useAppSelector(getFavoriteCount);
   const isAuth = authorizationStatus === AuthorizationStatus.Auth;
 
   return (
@@ -72,4 +72,6 @@ function Header({isLogoActive = false}: HeaderProps): JSX.Element {
   );
 }
 
-export default Header;
+const MemoizedHeader = memo(Header);
+
+export default MemoizedHeader;
