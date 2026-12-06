@@ -3,9 +3,10 @@ import ReactDOM from 'react-dom/client';
 import {Provider} from 'react-redux';
 import App from './components/app/app';
 import {store} from './store';
-import {fetchOffers} from './store/api-actions';
+import {checkAuth, fetchOffers} from './store/api-actions';
 import {reviews} from './mocks/reviews';
 
+store.dispatch(checkAuth());
 store.dispatch(fetchOffers());
 
 const root = ReactDOM.createRoot(
