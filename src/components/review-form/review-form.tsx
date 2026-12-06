@@ -26,22 +26,25 @@ function ReviewForm({offerId}: ReviewFormProps): JSX.Element {
     setFormData({...formData, [name]: value});
   };
 
-  const handleSubmit = async (evt: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
     evt.preventDefault();
     setIsSubmitting(true);
 
-    try {
-      await dispatch(postReview({
-        offerId,
-        comment: formData.review,
-        rating: Number(formData.rating),
-      })).unwrap();
-      setFormData({rating: '', review: ''});
-    } catch {
-      // при ошибке оставляем введённые данные, чтобы можно было отправить ещё раз
-    } finally {
-      setIsSubmitting(false);
-    }
+    void dispatch(postReview({
+      offerId,
+      comment: formData.review,
+      rating: Number(formData.rating),
+    }))
+      .unwrap()
+      .then(() => {
+        setFormData({rating: '', review: ''});
+      })
+      .catch(() => {
+        // при ошибке оставляем введённые данные, чтобы можно было отправить ещё раз
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
   };
 
   const isSubmitDisabled =
