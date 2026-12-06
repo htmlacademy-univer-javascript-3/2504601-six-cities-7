@@ -3,6 +3,7 @@ import {Link, generatePath} from 'react-router-dom';
 import classNames from 'classnames';
 import {AppRoute} from '../../const';
 import {OfferPreview, PlaceCardType} from '../../types/offer';
+import BookmarkButton from '../bookmark-button/bookmark-button';
 
 type PlaceCardProps = {
   offer: OfferPreview;
@@ -43,19 +44,7 @@ function PlaceCard({offer, cardType, onHover}: PlaceCardProps): JSX.Element {
             <b className="place-card__price-value">&euro;{price}</b>
             <span className="place-card__price-text">&#47;&nbsp;night</span>
           </div>
-          <button
-            className={classNames(
-              'place-card__bookmark-button',
-              {'place-card__bookmark-button--active': isFavorite},
-              'button'
-            )}
-            type="button"
-          >
-            <svg className="place-card__bookmark-icon" width="18" height="19">
-              <use xlinkHref="#icon-bookmark"></use>
-            </svg>
-            <span className="visually-hidden">{isFavorite ? 'In bookmarks' : 'To bookmarks'}</span>
-          </button>
+          <BookmarkButton offerId={id} isFavorite={isFavorite} kind="place-card" />
         </div>
         <div className="place-card__rating rating">
           <div className="place-card__stars rating__stars">

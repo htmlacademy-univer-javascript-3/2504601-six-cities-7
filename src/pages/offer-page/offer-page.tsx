@@ -14,6 +14,7 @@ import ReviewForm from '../../components/review-form/review-form';
 import ReviewList from '../../components/review-list/review-list';
 import Map from '../../components/map/map';
 import Spinner from '../../components/spinner/spinner';
+import BookmarkButton from '../../components/bookmark-button/bookmark-button.tsx';
 
 const NEAR_OFFERS_COUNT = 3;
 
@@ -75,15 +76,7 @@ function OfferPage(): JSX.Element {
               )}
               <div className="offer__name-wrapper">
                 <h1 className="offer__name">{title}</h1>
-                <button
-                  className={classNames('offer__bookmark-button', {'offer__bookmark-button--active': isFavorite}, 'button')}
-                  type="button"
-                >
-                  <svg className="offer__bookmark-icon" width="31" height="33">
-                    <use xlinkHref="#icon-bookmark"></use>
-                  </svg>
-                  <span className="visually-hidden">{isFavorite ? 'In bookmarks' : 'To bookmarks'}</span>
-                </button>
+                <BookmarkButton offerId={offer.id} isFavorite={isFavorite} kind="offer" />
               </div>
               <div className="offer__rating rating">
                 <div className="offer__stars rating__stars">

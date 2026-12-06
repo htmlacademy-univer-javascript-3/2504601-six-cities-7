@@ -20,12 +20,5 @@ export const getCityOffers = createSelector(
   (offers, city) => offers.filter((offer) => offer.city.name === city.name)
 );
 
-export const getFavoriteOffers = createSelector(
-  [getOffers],
-  (offers) => offers.filter((offer) => offer.isFavorite)
-);
-
-export const getFavoriteCount = createSelector(
-  [getFavoriteOffers],
-  (favoriteOffers) => favoriteOffers.length
-);
+export const getFavoriteOffers = (state: State) => state[NameSpace.Data].favorites;
+export const getFavoriteCount = (state: State) => state[NameSpace.Data].favorites.length;
