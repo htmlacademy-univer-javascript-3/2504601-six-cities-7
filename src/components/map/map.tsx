@@ -2,13 +2,14 @@ import {useEffect, useRef, type JSX} from 'react';
 import {Icon, Marker, layerGroup} from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import useMap from '../../hooks/use-map';
-import {URL_MARKER_DEFAULT} from '../../const';
+import {URL_MARKER_CURRENT, URL_MARKER_DEFAULT} from '../../const';
 import {City, Offer} from '../../types/offer';
 
 type MapProps = {
   className: string;
   city: City;
   offers: Offer[];
+  selectedOfferId?: string | null;
 };
 
 const defaultCustomIcon = new Icon({
@@ -17,7 +18,13 @@ const defaultCustomIcon = new Icon({
   iconAnchor: [13.5, 39],
 });
 
-function Map({className, city, offers}: MapProps): JSX.Element {
+const currentCustomIcon = new Icon({
+  iconUrl: URL_MARKER_CURRENT,
+  iconSize: [27, 39],
+  iconAnchor: [13.5, 39],
+});
+
+function Map({className, city, offers, selectedOfferId}: MapProps): JSX.Element {
   const mapRef = useRef<HTMLElement | null>(null);
   const map = useMap(mapRef, city);
 
@@ -30,7 +37,7 @@ function Map({className, city, offers}: MapProps): JSX.Element {
           lat: offer.location.latitude,
           lng: offer.location.longitude,
         }, {
-          icon: defaultCustomIcon,
+          icon: offer.id === selectedOfferId ? currentCustomIcon : defaultCustomIcon,
         }).addTo(markerLayer);
       });
 
@@ -38,7 +45,7 @@ function Map({className, city, offers}: MapProps): JSX.Element {
         map.removeLayer(markerLayer);
       };
     }
-  }, [map, offers]);
+  }, [map, offers, selectedOfferId]);
 
   return <section className={`${className} map`} ref={mapRef}></section>;
 }
