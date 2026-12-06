@@ -27,6 +27,7 @@ export const REQUEST_TIMEOUT = 5000;
 export enum APIRoute {
   Offers = '/offers',
   Comments = '/comments',
+  Favorite = '/favorite',
   Login = '/login',
   Logout = '/logout',
 }
@@ -42,4 +43,9 @@ export enum NameSpace {
   Data = 'DATA',
   Offer = 'OFFER',
   User = 'USER',
+}
+
+export enum FavoriteStatus {
+  NotFavorite = 0,
+  Favorite = 1,
 }

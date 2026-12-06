@@ -2,7 +2,7 @@ import {createSlice} from '@reduxjs/toolkit';
 import {NameSpace, OfferStatus} from '../const';
 import {Offer, OfferPreview} from '../types/offer';
 import {Review} from '../types/review';
-import {fetchNearbyOffers, fetchOffer, fetchReviews, postReview} from './api-actions';
+import {changeFavoriteStatus, fetchNearbyOffers, fetchOffer, fetchReviews, postReview} from './api-actions';
 
 type OfferProcess = {
   offer: Offer | null;
@@ -50,6 +50,19 @@ export const offerProcess = createSlice({
       })
       .addCase(postReview.fulfilled, (state, action) => {
         state.reviews.push(action.payload);
+      })
+      .addCase(changeFavoriteStatus.fulfilled, (state, action) => {
+        const {id, isFavorite} = action.payload;
+
+        if (state.offer?.id === id) {
+          state.offer.isFavorite = isFavorite;
+        }
+
+        const nearby = state.nearbyOffers.find((item) => item.id === id);
+
+        if (nearby) {
+          nearby.isFavorite = isFavorite;
+        }
       });
   },
 });

@@ -5,12 +5,34 @@ import {Offer, OfferPreview} from '../types/offer';
 import {saveToken, dropToken} from '../services/token';
 import {AuthData, UserData} from '../types/user';
 import {Review} from '../types/review';
+import {FavoriteStatus} from '../const';
 
 type ReviewData = {
   offerId: string;
   comment: string;
   rating: number;
 };
+
+type FavoriteData = {
+  offerId: string;
+  status: FavoriteStatus;
+};
+
+export const fetchFavorites = createAsyncThunk<OfferPreview[], undefined, {extra: AxiosInstance}>(
+  'favorites/fetch',
+  async (_arg, {extra: api}) => {
+    const {data} = await api.get<OfferPreview[]>(APIRoute.Favorite);
+    return data;
+  }
+);
+
+export const changeFavoriteStatus = createAsyncThunk<OfferPreview, FavoriteData, {extra: AxiosInstance}>(
+  'favorites/changeStatus',
+  async ({offerId, status}, {extra: api}) => {
+    const {data} = await api.post<OfferPreview>(`${APIRoute.Favorite}/${offerId}/${status}`);
+    return data;
+  }
+);
 
 export const fetchOffers = createAsyncThunk<OfferPreview[], undefined, {extra: AxiosInstance}>(
   'offers/fetch',
@@ -54,17 +76,20 @@ export const postReview = createAsyncThunk<Review, ReviewData, {extra: AxiosInst
 
 export const checkAuth = createAsyncThunk<UserData, undefined, {extra: AxiosInstance}>(
   'user/checkAuth',
-  async (_arg, {extra: api}) => {
+  async (_arg, {extra: api, dispatch}) => {
     const {data} = await api.get<UserData>(APIRoute.Login);
+    dispatch(fetchFavorites());
     return data;
   }
 );
 
 export const login = createAsyncThunk<UserData, AuthData, {extra: AxiosInstance}>(
   'user/login',
-  async ({email, password}, {extra: api}) => {
+  async ({email, password}, {extra: api, dispatch}) => {
     const {data} = await api.post<UserData>(APIRoute.Login, {email, password});
     saveToken(data.token);
+    dispatch(fetchOffers());
+    dispatch(fetchFavorites());
     return data;
   }
 );

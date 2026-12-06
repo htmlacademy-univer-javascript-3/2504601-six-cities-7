@@ -9,6 +9,7 @@ import Header from '../../components/header/header';
 import CityList from '../../components/city-list/city-list';
 import CitiesPlaces from '../../components/cities-places/cities-places';
 import Spinner from '../../components/spinner/spinner';
+import MainEmpty from '../../components/main-empty/main-empty';
 
 function MainPage(): JSX.Element {
   const dispatch = useAppDispatch();
@@ -38,21 +39,13 @@ function MainPage(): JSX.Element {
           </section>
         </div>
         <div className="cities">
-          <div className={classNames('cities__places-container', {'cities__places-container--empty': isEmpty}, 'container')}>
-            {isEmpty ? (
-              <>
-                <section className="cities__no-places">
-                  <div className="cities__status-wrapper tabs__content">
-                    <b className="cities__status">No places to stay available</b>
-                    <p className="cities__status-description">We could not find any property available at the moment in {city.name}</p>
-                  </div>
-                </section>
-                <div className="cities__right-section"></div>
-              </>
-            ) : (
+          {isEmpty ? (
+            <MainEmpty cityName={city.name} />
+          ) : (
+            <div className="cities__places-container container">
               <CitiesPlaces key={city.name} city={city} offers={cityOffers} />
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </main>
     </div>
