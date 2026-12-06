@@ -1,10 +1,14 @@
 import {createReducer} from '@reduxjs/toolkit';
-import {AuthorizationStatus} from '../const';
+import {AuthorizationStatus, OfferStatus} from '../const';
 import {CITIES} from '../mocks/cities';
-import {City, OfferPreview} from '../types/offer';
+import {City, Offer, OfferPreview} from '../types/offer';
 import {UserData} from '../types/user';
-import {changeCity} from './action';
-import {checkAuth, fetchOffers, login, logout} from './api-actions';
+import {changeCity, dropOffer} from './action';
+import {
+  checkAuth, fetchNearbyOffers, fetchOffer, fetchOffers,
+  fetchReviews, login, logout, postReview
+} from './api-actions';
+import {Review} from '../types/review.ts';
 
 type InitialState = {
   city: City;
@@ -12,6 +16,10 @@ type InitialState = {
   isOffersLoading: boolean;
   authorizationStatus: AuthorizationStatus;
   user: UserData | null;
+  offer: Offer | null;
+  offerStatus: OfferStatus;
+  nearbyOffers: OfferPreview[];
+  reviews: Review[];
 };
 
 const initialState: InitialState = {
@@ -20,6 +28,10 @@ const initialState: InitialState = {
   isOffersLoading: true,
   authorizationStatus: AuthorizationStatus.Unknown,
   user: null,
+  offer: null,
+  offerStatus: OfferStatus.Loading,
+  nearbyOffers: [],
+  reviews: [],
 };
 
 export const reducer = createReducer(initialState, (builder) => {
@@ -52,5 +64,31 @@ export const reducer = createReducer(initialState, (builder) => {
     .addCase(logout.fulfilled, (state) => {
       state.authorizationStatus = AuthorizationStatus.NoAuth;
       state.user = null;
+    })
+    .addCase(dropOffer, (state) => {
+      state.offer = null;
+      state.nearbyOffers = [];
+      state.reviews = [];
+      state.offerStatus = OfferStatus.Loading;
+    })
+    .addCase(fetchOffer.pending, (state) => {
+      state.offerStatus = OfferStatus.Loading;
+    })
+    .addCase(fetchOffer.fulfilled, (state, action) => {
+      state.offer = action.payload;
+      state.offerStatus = OfferStatus.Ready;
+    })
+    .addCase(fetchOffer.rejected, (state) => {
+      state.offer = null;
+      state.offerStatus = OfferStatus.Failed;
+    })
+    .addCase(fetchNearbyOffers.fulfilled, (state, action) => {
+      state.nearbyOffers = action.payload;
+    })
+    .addCase(fetchReviews.fulfilled, (state, action) => {
+      state.reviews = action.payload;
+    })
+    .addCase(postReview.fulfilled, (state, action) => {
+      state.reviews.push(action.payload);
     });
 });

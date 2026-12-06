@@ -1,4 +1,6 @@
-import {ChangeEvent, FormEvent, Fragment, useState} from 'react';
+import {ChangeEvent, FormEvent, Fragment, useState, type JSX} from 'react';
+import {useAppDispatch} from '../../hooks';
+import {postReview} from '../../store/api-actions';
 
 const RATING_STARS = [
   {value: '5', id: '5-stars', title: 'perfect'},
@@ -10,11 +12,14 @@ const RATING_STARS = [
 
 const MIN_REVIEW_LENGTH = 50;
 
-function ReviewForm() {
-  const [formData, setFormData] = useState({
-    rating: '',
-    review: '',
-  });
+type ReviewFormProps = {
+  offerId: string;
+};
+
+function ReviewForm({offerId}: ReviewFormProps): JSX.Element {
+  const dispatch = useAppDispatch();
+  const [formData, setFormData] = useState({rating: '', review: ''});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleFieldChange = (evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const {name, value} = evt.target;
@@ -23,9 +28,27 @@ function ReviewForm() {
 
   const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
     evt.preventDefault();
+    setIsSubmitting(true);
+
+    void dispatch(postReview({
+      offerId,
+      comment: formData.review,
+      rating: Number(formData.rating),
+    }))
+      .unwrap()
+      .then(() => {
+        setFormData({rating: '', review: ''});
+      })
+      .catch(() => {
+        // при ошибке оставляем введённые данные, чтобы можно было отправить ещё раз
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
   };
 
-  const isSubmitDisabled = formData.rating === '' || formData.review.length < MIN_REVIEW_LENGTH;
+  const isSubmitDisabled =
+    isSubmitting || formData.rating === '' || formData.review.length < MIN_REVIEW_LENGTH;
 
   return (
     <form className="reviews__form form" action="#" method="post" onSubmit={handleSubmit}>
@@ -41,6 +64,7 @@ function ReviewForm() {
               type="radio"
               checked={formData.rating === value}
               onChange={handleFieldChange}
+              disabled={isSubmitting}
             />
             <label htmlFor={id} className="reviews__rating-label form__rating-label" title={title}>
               <svg className="form__star-image" width="37" height="33">
@@ -57,6 +81,7 @@ function ReviewForm() {
         placeholder="Tell how was your stay, what you like and what can be improved"
         value={formData.review}
         onChange={handleFieldChange}
+        disabled={isSubmitting}
       />
       <div className="reviews__button-wrapper">
         <p className="reviews__help">

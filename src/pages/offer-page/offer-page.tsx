@@ -1,72 +1,56 @@
-import type {JSX} from 'react';
-import {Link, useParams} from 'react-router-dom';
+import {useEffect, type JSX} from 'react';
+import {Navigate, useParams} from 'react-router-dom';
 import classNames from 'classnames';
-import {AppRoute} from '../../const';
+import {AppRoute, AuthorizationStatus, OfferStatus} from '../../const';
+import {useAppDispatch, useAppSelector} from '../../hooks';
+import {dropOffer} from '../../store/action';
+import {fetchNearbyOffers, fetchOffer, fetchReviews} from '../../store/api-actions';
+import Header from '../../components/header/header';
 import OfferList from '../../components/offer-list/offer-list';
 import ReviewForm from '../../components/review-form/review-form';
-import NotFoundPage from '../not-found-page/not-found-page';
-import {Review} from '../../types/review';
 import ReviewList from '../../components/review-list/review-list';
 import Map from '../../components/map/map';
-import {useAppSelector} from '../../hooks';
 import Spinner from '../../components/spinner/spinner';
-import {Offer} from '../../types/offer';
-
-type OfferPageProps = {
-  reviews: Review[];
-};
 
 const NEAR_OFFERS_COUNT = 3;
 
-function OfferPage({reviews}: OfferPageProps): JSX.Element {
+function OfferPage(): JSX.Element {
   const {id} = useParams();
-  const offers = useAppSelector((state) => state.offers);
-  const isOffersLoading = useAppSelector((state) => state.isOffersLoading);
+  const dispatch = useAppDispatch();
 
-  if (isOffersLoading) {
+  const offer = useAppSelector((state) => state.offer);
+  const offerStatus = useAppSelector((state) => state.offerStatus);
+  const nearbyOffers = useAppSelector((state) => state.nearbyOffers);
+  const reviews = useAppSelector((state) => state.reviews);
+  const authorizationStatus = useAppSelector((state) => state.authorizationStatus);
+
+  useEffect(() => {
+    if (id) {
+      dispatch(fetchOffer(id));
+      dispatch(fetchNearbyOffers(id));
+      dispatch(fetchReviews(id));
+    }
+
+    return () => {
+      dispatch(dropOffer());
+    };
+  }, [id, dispatch]);
+
+  if (offerStatus === OfferStatus.Failed) {
+    return <Navigate to={AppRoute.NotFound} />;
+  }
+
+  if (offerStatus === OfferStatus.Loading || !offer || offer.id !== id) {
     return <Spinner />;
   }
 
-  const offer = offers.find((item) => item.id === id) as Offer | undefined;
-
-  if (!offer) {
-    return <NotFoundPage />;
-  }
-
   const {title, type, price, rating, isPremium, isFavorite, images, bedrooms, maxAdults, goods, host, description, city} = offer;
-  const nearOffers = offers
-    .filter((item) => item.id !== offer.id && item.city.name === city.name)
-    .slice(0, NEAR_OFFERS_COUNT);
+
+  const nearOffers = nearbyOffers.slice(0, NEAR_OFFERS_COUNT);
 
   return (
     <div className="page">
-      <header className="header">
-        <div className="container">
-          <div className="header__wrapper">
-            <div className="header__left">
-              <Link className="header__logo-link" to={AppRoute.Main}>
-                <img className="header__logo" src="img/logo.svg" alt="6 cities logo" width="81" height="41" />
-              </Link>
-            </div>
-            <nav className="header__nav">
-              <ul className="header__nav-list">
-                <li className="header__nav-item user">
-                  <Link className="header__nav-link header__nav-link--profile" to={AppRoute.Favorites}>
-                    <div className="header__avatar-wrapper user__avatar-wrapper"></div>
-                    <span className="header__user-name user__name">Oliver.conner@gmail.com</span>
-                    <span className="header__favorite-count">3</span>
-                  </Link>
-                </li>
-                <li className="header__nav-item">
-                  <Link className="header__nav-link" to={AppRoute.Login}>
-                    <span className="header__signout">Sign out</span>
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       <main className="page__main page__main--offer">
         <section className="offer">
@@ -143,7 +127,7 @@ function OfferPage({reviews}: OfferPageProps): JSX.Element {
               </div>
               <section className="offer__reviews reviews">
                 <ReviewList reviews={reviews} />
-                <ReviewForm />
+                {authorizationStatus === AuthorizationStatus.Auth && <ReviewForm offerId={offer.id} />}
               </section>
             </div>
           </div>
