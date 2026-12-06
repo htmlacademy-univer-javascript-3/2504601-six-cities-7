@@ -1,4 +1,4 @@
-import type {JSX} from 'react';
+import {JSX, memo} from 'react';
 import {Review} from '../../types/review';
 
 type ReviewItemProps = {
@@ -31,4 +31,6 @@ function ReviewItem({review}: ReviewItemProps): JSX.Element {
   );
 }
 
-export default ReviewItem;
+const MemoizedReviewItem = memo(ReviewItem);
+
+export default MemoizedReviewItem;

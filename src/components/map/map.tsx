@@ -1,4 +1,4 @@
-import {useEffect, useRef, type JSX} from 'react';
+import {memo, useEffect, useRef, type JSX} from 'react';
 import {Icon, Marker, layerGroup} from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import useMap from '../../hooks/use-map';
@@ -26,28 +26,41 @@ const currentCustomIcon = new Icon({
 
 function Map({className, city, offers, selectedOfferId}: MapProps): JSX.Element {
   const mapRef = useRef<HTMLElement | null>(null);
+  const markersRef = useRef<Record<string, Marker>>({});
   const map = useMap(mapRef, city);
 
   useEffect(() => {
     if (map) {
       const markerLayer = layerGroup().addTo(map);
+      const markers: Record<string, Marker> = {};
 
       offers.forEach((offer) => {
-        new Marker({
+        markers[offer.id] = new Marker({
           lat: offer.location.latitude,
           lng: offer.location.longitude,
         }, {
-          icon: offer.id === selectedOfferId ? currentCustomIcon : defaultCustomIcon,
+          icon: defaultCustomIcon,
         }).addTo(markerLayer);
       });
 
+      markersRef.current = markers;
+
       return () => {
         map.removeLayer(markerLayer);
+        markersRef.current = {};
       };
     }
+  }, [map, offers]);
+
+  useEffect(() => {
+    Object.entries(markersRef.current).forEach(([id, marker]) => {
+      marker.setIcon(id === selectedOfferId ? currentCustomIcon : defaultCustomIcon);
+    });
   }, [map, offers, selectedOfferId]);
 
   return <section className={`${className} map`} ref={mapRef}></section>;
 }
 
-export default Map;
+const MemoizedMap = memo(Map);
+
+export default MemoizedMap;
