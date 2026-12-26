@@ -3,7 +3,7 @@ import {useNavigate} from 'react-router-dom';
 import classNames from 'classnames';
 import {AppRoute, AuthorizationStatus, FavoriteStatus} from '../../const';
 import {useAppDispatch, useAppSelector} from '../../hooks';
-import {changeFavoriteStatus} from '../../store/api-actions';
+import {changeFavoriteStatus} from '../../store/api-actions.ts';
 import {getAuthorizationStatus} from '../../store/selectors';
 
 type BookmarkButtonProps = {

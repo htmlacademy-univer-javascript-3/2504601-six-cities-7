@@ -1,7 +1,7 @@
 import {createSlice} from '@reduxjs/toolkit';
-import {NameSpace} from '../const';
-import {OfferPreview} from '../types/offer';
-import {changeFavoriteStatus, fetchFavorites, fetchOffers, logout} from './api-actions';
+import {NameSpace} from '../../const.ts';
+import {OfferPreview} from '../../types/offer.ts';
+import {changeFavoriteStatus, fetchFavorites, fetchOffers, logout} from '../api-actions.ts';
 
 type DataProcess = {
   offers: OfferPreview[];

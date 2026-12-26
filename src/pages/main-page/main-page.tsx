@@ -2,7 +2,7 @@ import {useCallback, type JSX} from 'react';
 import classNames from 'classnames';
 import {CITIES} from '../../mocks/cities';
 import {useAppDispatch, useAppSelector} from '../../hooks';
-import {changeCity} from '../../store/app-process';
+import {changeCity} from '../../store/app-process/app-process.ts';
 import {getCity, getCityOffers, getOffersLoadingStatus} from '../../store/selectors';
 import {City} from '../../types/offer';
 import Header from '../../components/header/header';

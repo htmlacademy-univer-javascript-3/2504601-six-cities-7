@@ -1,7 +1,7 @@
 import {PayloadAction, createSlice} from '@reduxjs/toolkit';
-import {NameSpace} from '../const';
-import {CITIES} from '../mocks/cities';
-import {City} from '../types/offer';
+import {NameSpace} from '../../const.ts';
+import {CITIES} from '../../mocks/cities.ts';
+import {City} from '../../types/offer.ts';
 
 type AppProcess = {
   city: City;
