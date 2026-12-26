@@ -8,7 +8,7 @@ const RATING_STARS = [
   {value: '4', id: '4-stars', title: 'good'},
   {value: '3', id: '3-stars', title: 'not bad'},
   {value: '2', id: '2-stars', title: 'badly'},
-  {value: '1', id: '1-star', title: 'terribly'},
+  {value: '1', id: '1-stars', title: 'terribly'},
 ];
 
 const MIN_REVIEW_LENGTH = 50;
@@ -88,7 +88,6 @@ function ReviewForm({offerId}: ReviewFormProps): JSX.Element {
         value={formData.review}
         onChange={handleFieldChange}
         disabled={isSubmitting}
-        maxLength={MAX_REVIEW_LENGTH}
       />
       <div className="reviews__button-wrapper">
         <p className="reviews__help">

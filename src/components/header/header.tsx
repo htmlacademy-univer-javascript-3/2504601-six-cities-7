@@ -48,7 +48,8 @@ function Header({isLogoActive = false}: HeaderProps): JSX.Element {
                     <Link
                       className="header__nav-link"
                       to={AppRoute.Main}
-                      onClick={() => {
+                      onClick={(evt) => {
+                        evt.preventDefault();
                         dispatch(logout());
                       }}
                     >
