@@ -2,7 +2,7 @@ import {FormEvent, useRef, type JSX} from 'react';
 import {Link, Navigate} from 'react-router-dom';
 import {AppRoute, AuthorizationStatus} from '../../const';
 import {useAppDispatch, useAppSelector} from '../../hooks';
-import {login} from '../../store/api-actions';
+import {login} from '../../store/api-actions.ts';
 import {getAuthorizationStatus} from '../../store/selectors';
 
 function LoginPage(): JSX.Element {

@@ -1,7 +1,7 @@
 import {createSlice} from '@reduxjs/toolkit';
-import {AuthorizationStatus, NameSpace} from '../const';
-import {UserData} from '../types/user';
-import {checkAuth, login, logout} from './api-actions';
+import {AuthorizationStatus, NameSpace} from '../../const.ts';
+import {UserData} from '../../types/user.ts';
+import {checkAuth, login, logout} from '../api-actions.ts';
 
 type UserProcess = {
   authorizationStatus: AuthorizationStatus;

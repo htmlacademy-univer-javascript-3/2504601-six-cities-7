@@ -1,8 +1,8 @@
 import {createSlice} from '@reduxjs/toolkit';
-import {NameSpace, OfferStatus} from '../const';
-import {Offer, OfferPreview} from '../types/offer';
-import {Review} from '../types/review';
-import {changeFavoriteStatus, fetchNearbyOffers, fetchOffer, fetchReviews, postReview} from './api-actions';
+import {NameSpace, OfferStatus} from '../../const.ts';
+import {Offer, OfferPreview} from '../../types/offer.ts';
+import {Review} from '../../types/review.ts';
+import {changeFavoriteStatus, fetchNearbyOffers, fetchOffer, fetchReviews, postReview} from '../api-actions.ts';
 
 type OfferProcess = {
   offer: Offer | null;

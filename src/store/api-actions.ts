@@ -1,11 +1,11 @@
 import {createAsyncThunk} from '@reduxjs/toolkit';
 import type {AxiosInstance} from 'axios';
-import {APIRoute} from '../const';
-import {Offer, OfferPreview} from '../types/offer';
-import {saveToken, dropToken} from '../services/token';
-import {AuthData, UserData} from '../types/user';
-import {Review} from '../types/review';
-import {FavoriteStatus} from '../const';
+import {APIRoute} from '../const.ts';
+import {Offer, OfferPreview} from '../types/offer.ts';
+import {saveToken, dropToken} from '../services/token.ts';
+import {AuthData, UserData} from '../types/user.ts';
+import {Review} from '../types/review.ts';
+import {FavoriteStatus} from '../const.ts';
 
 type ReviewData = {
   offerId: string;

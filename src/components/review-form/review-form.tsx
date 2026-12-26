@@ -1,6 +1,6 @@
 import {ChangeEvent, FormEvent, Fragment, useState, type JSX} from 'react';
 import {useAppDispatch} from '../../hooks';
-import {postReview} from '../../store/api-actions';
+import {postReview} from '../../store/api-actions.ts';
 
 const RATING_STARS = [
   {value: '5', id: '5-stars', title: 'perfect'},
