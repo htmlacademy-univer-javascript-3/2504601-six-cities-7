@@ -1,8 +1,9 @@
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import {withRouter, withStore} from '../../test-utils/mock-component';
 import {makeFakeOfferPreview} from '../../test-utils/mocks';
 import PlaceCard from './place-card';
+import userEvent from '@testing-library/user-event';
 
 describe('Component: PlaceCard', () => {
   const renderCard = (overrides = {}) => {
@@ -44,5 +45,18 @@ describe('Component: PlaceCard', () => {
     renderCard({isFavorite: false});
 
     expect(screen.getByText('To bookmarks')).toBeInTheDocument();
+  });
+
+  it('should report hover and unhover', async () => {
+    const onHover = vi.fn();
+    const offer = makeFakeOfferPreview();
+    const {withStoreComponent} = withStore(<PlaceCard offer={offer} cardType="cities" onHover={onHover} />);
+    render(withRouter(withStoreComponent));
+
+    await userEvent.hover(screen.getByRole('article'));
+    expect(onHover).toHaveBeenLastCalledWith(offer.id);
+
+    await userEvent.unhover(screen.getByRole('article'));
+    expect(onHover).toHaveBeenLastCalledWith(null);
   });
 });

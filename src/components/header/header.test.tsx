@@ -4,6 +4,7 @@ import {AuthorizationStatus, NameSpace} from '../../const';
 import {withRouter, withStore} from '../../test-utils/mock-component';
 import {makeFakeOfferPreview, makeFakeUser} from '../../test-utils/mocks';
 import Header from './header';
+import userEvent from '@testing-library/user-event';
 
 describe('Component: Header', () => {
   it('should render "Sign in" link for guest', () => {
@@ -29,5 +30,16 @@ describe('Component: Header', () => {
     expect(screen.getByText('2')).toBeInTheDocument();
     expect(screen.getByText('Sign out')).toBeInTheDocument();
     expect(screen.queryByText('Sign in')).not.toBeInTheDocument();
+  });
+
+  it('should dispatch "logout" on "Sign out" click', async () => {
+    const {withStoreComponent, mockStore} = withStore(<Header />, {
+      [NameSpace.User]: {authorizationStatus: AuthorizationStatus.Auth, user: makeFakeUser()},
+    });
+    render(withRouter(withStoreComponent));
+
+    await userEvent.click(screen.getByText('Sign out'));
+
+    expect(mockStore.getActions()[0].type).toBe('user/logout/pending');
   });
 });
