@@ -1,9 +1,11 @@
 import {Link} from 'react-router-dom';
 import {AppRoute} from '../../const';
+import Header from '../../components/header/header.tsx';
 
 function NotFoundPage() {
   return (
     <div className="page page--gray page--main">
+      <Header />
       <main className="page__main">
         <div className="container" style={{textAlign: 'center', padding: '100px 0'}}>
           <h1>404 Not Found</h1>

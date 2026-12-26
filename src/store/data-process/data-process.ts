@@ -7,12 +7,14 @@ type DataProcess = {
   offers: OfferPreview[];
   favorites: OfferPreview[];
   isOffersLoading: boolean;
+  isOffersError: boolean;
 };
 
 const initialState: DataProcess = {
   offers: [],
   favorites: [],
   isOffersLoading: true,
+  isOffersError: false,
 };
 
 export const dataProcess = createSlice({
@@ -23,6 +25,7 @@ export const dataProcess = createSlice({
     builder
       .addCase(fetchOffers.pending, (state) => {
         state.isOffersLoading = true;
+        state.isOffersError = false;
       })
       .addCase(fetchOffers.fulfilled, (state, action) => {
         state.offers = action.payload;
@@ -30,6 +33,7 @@ export const dataProcess = createSlice({
       })
       .addCase(fetchOffers.rejected, (state) => {
         state.isOffersLoading = false;
+        state.isOffersError = true;
       })
       .addCase(fetchFavorites.fulfilled, (state, action) => {
         state.favorites = action.payload;

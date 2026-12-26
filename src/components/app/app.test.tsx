@@ -50,7 +50,7 @@ describe('Application routing', () => {
   it('should render favorites page for authorized user', () => {
     renderApp(AppRoute.Favorites, authorizedState);
 
-    expect(screen.getByText('Saved listing')).toBeInTheDocument();
+    expect(screen.getByText('Nothing yet saved.')).toBeInTheDocument();
   });
 
   it('should redirect to 404 page when offer is not found', () => {

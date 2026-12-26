@@ -6,7 +6,11 @@ import {withRouter, withStore} from '../../test-utils/mock-component';
 import {makeFakeOffer, makeFakeOfferPreview, makeFakeUser} from '../../test-utils/mocks';
 import OfferPage from './offer-page';
 
-vi.mock('../../components/map/map', () => ({default: () => <div />}));
+vi.mock('../../components/map/map', () => ({
+  default: ({offers, selectedOfferId}: {offers: unknown[]; selectedOfferId: string}) => (
+    <div data-testid="map" data-selected={selectedOfferId}>{offers.length}</div>
+  ),
+}));
 
 describe('Component: OfferPage', () => {
   const offer = makeFakeOffer({id: 'abc', title: 'My offer'});
@@ -48,5 +52,12 @@ describe('Component: OfferPage', () => {
     renderPage(AuthorizationStatus.NoAuth, OfferStatus.Loading);
 
     expect(screen.getByRole('status')).toBeInTheDocument();
+  });
+
+  it('should show current offer and three nearby places on map', () => {
+    renderPage(AuthorizationStatus.NoAuth);
+
+    expect(screen.getByTestId('map')).toHaveTextContent('4');
+    expect(screen.getByTestId('map')).toHaveAttribute('data-selected', 'abc');
   });
 });

@@ -1,6 +1,7 @@
 import {ChangeEvent, FormEvent, Fragment, useState, type JSX} from 'react';
 import {useAppDispatch} from '../../hooks';
 import {postReview} from '../../store/api-actions.ts';
+import ErrorMessage from '../error-message/error-message';
 
 const RATING_STARS = [
   {value: '5', id: '5-stars', title: 'perfect'},
@@ -11,6 +12,7 @@ const RATING_STARS = [
 ];
 
 const MIN_REVIEW_LENGTH = 50;
+const MAX_REVIEW_LENGTH = 300;
 
 type ReviewFormProps = {
   offerId: string;
@@ -20,6 +22,7 @@ function ReviewForm({offerId}: ReviewFormProps): JSX.Element {
   const dispatch = useAppDispatch();
   const [formData, setFormData] = useState({rating: '', review: ''});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
   const handleFieldChange = (evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const {name, value} = evt.target;
@@ -29,6 +32,7 @@ function ReviewForm({offerId}: ReviewFormProps): JSX.Element {
   const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
     evt.preventDefault();
     setIsSubmitting(true);
+    setHasError(false);
 
     void dispatch(postReview({
       offerId,
@@ -40,15 +44,17 @@ function ReviewForm({offerId}: ReviewFormProps): JSX.Element {
         setFormData({rating: '', review: ''});
       })
       .catch(() => {
-        // при ошибке оставляем введённые данные, чтобы можно было отправить ещё раз
+        setHasError(true);
       })
       .finally(() => {
         setIsSubmitting(false);
       });
   };
 
-  const isSubmitDisabled =
-    isSubmitting || formData.rating === '' || formData.review.length < MIN_REVIEW_LENGTH;
+  const isSubmitDisabled = isSubmitting
+    || formData.rating === ''
+    || formData.review.length < MIN_REVIEW_LENGTH
+    || formData.review.length > MAX_REVIEW_LENGTH;
 
   return (
     <form className="reviews__form form" action="#" method="post" onSubmit={handleSubmit}>
@@ -82,6 +88,7 @@ function ReviewForm({offerId}: ReviewFormProps): JSX.Element {
         value={formData.review}
         onChange={handleFieldChange}
         disabled={isSubmitting}
+        maxLength={MAX_REVIEW_LENGTH}
       />
       <div className="reviews__button-wrapper">
         <p className="reviews__help">
@@ -89,6 +96,7 @@ function ReviewForm({offerId}: ReviewFormProps): JSX.Element {
         </p>
         <button className="reviews__submit form__submit button" type="submit" disabled={isSubmitDisabled}>Submit</button>
       </div>
+      {hasError && <ErrorMessage message="Failed to send your review. Please try again." />}
     </form>
   );
 }

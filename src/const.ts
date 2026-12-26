@@ -36,6 +36,7 @@ export enum OfferStatus {
   Loading = 'LOADING',
   Ready = 'READY',
   Failed = 'FAILED',
+  Unavailable = 'UNAVAILABLE',
 }
 
 export enum NameSpace {

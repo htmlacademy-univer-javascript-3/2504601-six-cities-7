@@ -48,5 +48,6 @@ describe('Component: ReviewForm', () => {
 
     await waitFor(() => expect(screen.getByRole('textbox')).toBeEnabled());
     expect(screen.getByRole('textbox')).toHaveValue(comment);
+    expect(screen.getByRole('alert')).toBeInTheDocument();
   });
 });

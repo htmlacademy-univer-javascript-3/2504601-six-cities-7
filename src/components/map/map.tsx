@@ -8,7 +8,7 @@ import {City, OfferPreview} from '../../types/offer';
 type MapProps = {
   className: string;
   city: City;
-  offers: OfferPreview[];
+  offers: Pick<OfferPreview, 'id' | 'location'>[];
   selectedOfferId?: string | null;
 };
 

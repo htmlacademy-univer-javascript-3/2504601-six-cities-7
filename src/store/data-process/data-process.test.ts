@@ -4,7 +4,7 @@ import {changeFavoriteStatus, fetchFavorites, fetchOffers, logout} from '../api-
 import {dataProcess} from './data-process';
 
 describe('Reducer: dataProcess', () => {
-  const emptyState = {offers: [], favorites: [], isOffersLoading: true};
+  const emptyState = {offers: [], favorites: [], isOffersLoading: true, isOffersError: false};
 
   it('should return initial state with unknown action and undefined state', () => {
     expect(dataProcess.reducer(undefined, {type: ''})).toEqual(emptyState);
@@ -88,5 +88,11 @@ describe('Reducer: dataProcess', () => {
 
     expect(result.favorites).toEqual([]);
     expect(result.offers[0].isFavorite).toBe(false);
+  });
+
+  it('should set error flag on "fetchOffers.rejected"', () => {
+    const result = dataProcess.reducer(emptyState, fetchOffers.rejected(null, '', undefined));
+
+    expect(result.isOffersError).toBe(true);
   });
 });

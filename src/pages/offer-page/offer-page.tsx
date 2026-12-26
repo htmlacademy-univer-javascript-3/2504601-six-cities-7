@@ -15,6 +15,8 @@ import ReviewList from '../../components/review-list/review-list';
 import Map from '../../components/map/map';
 import Spinner from '../../components/spinner/spinner';
 import BookmarkButton from '../../components/bookmark-button/bookmark-button.tsx';
+import ErrorMessage from '../../components/error-message/error-message.tsx';
+import {capitalize, pluralize} from '../../utils.ts';
 
 const NEAR_OFFERS_COUNT = 3;
 
@@ -30,6 +32,11 @@ function OfferPage(): JSX.Element {
 
   const nearOffers = useMemo(() => nearbyOffers.slice(0, NEAR_OFFERS_COUNT), [nearbyOffers]);
 
+  const mapPoints = useMemo(
+    () => (offer ? [...nearOffers, offer] : nearOffers),
+    [nearOffers, offer]
+  );
+
   useEffect(() => {
     if (id) {
       dispatch(fetchOffer(id));
@@ -42,8 +49,17 @@ function OfferPage(): JSX.Element {
     };
   }, [id, dispatch]);
 
+  if (offerStatus === OfferStatus.Unavailable) {
+    return (
+      <div className="page">
+        <Header />
+        <ErrorMessage message="Server is unavailable. Please try again later." />
+      </div>
+    );
+  }
+
   if (offerStatus === OfferStatus.Failed) {
-    return <Navigate to={AppRoute.NotFound} />;
+    return <Navigate to={AppRoute.NotFound} replace />;
   }
 
   if (offerStatus === OfferStatus.Loading || !offer || offer.id !== id) {
@@ -60,7 +76,7 @@ function OfferPage(): JSX.Element {
         <section className="offer">
           <div className="offer__gallery-container container">
             <div className="offer__gallery">
-              {images.map((image) => (
+              {images.slice(0, 6).map((image) => (
                 <div className="offer__image-wrapper" key={image}>
                   <img className="offer__image" src={image} alt="Photo studio" />
                 </div>
@@ -86,9 +102,9 @@ function OfferPage(): JSX.Element {
                 <span className="offer__rating-value rating__value">{rating}</span>
               </div>
               <ul className="offer__features">
-                <li className="offer__feature offer__feature--entire">{type}</li>
-                <li className="offer__feature offer__feature--bedrooms">{bedrooms} Bedrooms</li>
-                <li className="offer__feature offer__feature--adults">Max {maxAdults} adults</li>
+                <li className="offer__feature offer__feature--entire">{capitalize(type)}</li>
+                <li className="offer__feature offer__feature--bedrooms">{pluralize(bedrooms, 'Bedroom')}</li>
+                <li className="offer__feature offer__feature--adults">Max {pluralize(maxAdults, 'adult')}</li>
               </ul>
               <div className="offer__price">
                 <b className="offer__price-value">&euro;{price}</b>
@@ -127,7 +143,7 @@ function OfferPage(): JSX.Element {
               </section>
             </div>
           </div>
-          <Map className="offer__map" city={city} offers={nearOffers} />
+          <Map className="offer__map" city={city} offers={mapPoints} selectedOfferId={offer.id} />
         </section>
         <div className="container">
           <section className="near-places places">

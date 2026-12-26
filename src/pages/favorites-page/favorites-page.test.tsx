@@ -14,7 +14,7 @@ describe('Component: FavoritesPage', () => {
       makeFakeOfferPreview({city: COLOGNE, isFavorite: true}),
     ];
     const {withStoreComponent} = withStore(<FavoritesPage />, {
-      [NameSpace.Data]: {offers: [], favorites, isOffersLoading: false},
+      [NameSpace.Data]: {offers: [], favorites, isOffersLoading: false, isOffersError: false},
     });
 
     render(withRouter(withStoreComponent));
@@ -22,5 +22,13 @@ describe('Component: FavoritesPage', () => {
     expect(screen.getByText('Paris')).toBeInTheDocument();
     expect(screen.getByText('Cologne')).toBeInTheDocument();
     expect(screen.getAllByRole('article')).toHaveLength(3);
+  });
+
+  it('should render empty state', () => {
+    const {withStoreComponent} = withStore(<FavoritesPage />);
+
+    render(withRouter(withStoreComponent));
+
+    expect(screen.getByText('Nothing yet saved.')).toBeInTheDocument();
   });
 });
