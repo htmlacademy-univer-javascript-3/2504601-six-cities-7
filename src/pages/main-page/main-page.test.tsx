@@ -22,7 +22,9 @@ describe('Component: MainPage', () => {
   it('should render offers of current city', () => {
     renderPage();
 
-    expect(screen.getByText('1 places to stay in Paris')).toBeInTheDocument();
+    expect(screen.getByText(
+      (_, element) => element?.textContent === '1 place to stay in Paris'
+    )).toBeInTheDocument();
   });
 
   it('should render spinner while offers are loading', () => {
