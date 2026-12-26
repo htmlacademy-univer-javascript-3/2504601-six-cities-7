@@ -13,3 +13,7 @@ export const sortOffers = (offers: OfferPreview[], sortType: SortType): OfferPre
       return offers;
   }
 };
+
+export const capitalize = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
+export const pluralize = (count: number, word: string): string => `${count} ${word}${count === 1 ? '' : 's'}`;

@@ -38,9 +38,11 @@ export const offerProcess = createSlice({
         state.offer = action.payload;
         state.offerStatus = OfferStatus.Ready;
       })
-      .addCase(fetchOffer.rejected, (state) => {
+      .addCase(fetchOffer.rejected, (state, action) => {
+        const isUnavailable = ['ERR_NETWORK', 'ECONNABORTED', 'ERR_BAD_RESPONSE'].includes(action.error.code ?? '');
+
         state.offer = null;
-        state.offerStatus = OfferStatus.Failed;
+        state.offerStatus = isUnavailable ? OfferStatus.Unavailable : OfferStatus.Failed;
       })
       .addCase(fetchNearbyOffers.fulfilled, (state, action) => {
         state.nearbyOffers = action.payload;

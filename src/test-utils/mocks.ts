@@ -61,7 +61,7 @@ export const makeFakeUser = (overrides: Partial<UserData> = {}): UserData => ({
 
 export const makeFakeStore = (initialState: Partial<State> = {}): State => ({
   [NameSpace.App]: {city: PARIS},
-  [NameSpace.Data]: {offers: [], favorites: [], isOffersLoading: false},
+  [NameSpace.Data]: {offers: [], favorites: [], isOffersLoading: false, isOffersError: false},
   [NameSpace.Offer]: {
     offer: null,
     offerStatus: OfferStatus.Loading,

@@ -98,4 +98,11 @@ describe('Reducer: offerProcess', () => {
     expect(withNearby.offer?.isFavorite).toBe(false);
     expect(withNearby.nearbyOffers[0].isFavorite).toBe(true);
   });
+
+  it('should set "Unavailable" status on network error', () => {
+    const error = Object.assign(new Error('Network Error'), {code: 'ERR_NETWORK'});
+    const result = offerProcess.reducer(emptyState, fetchOffer.rejected(error, '', '1'));
+
+    expect(result.offerStatus).toBe(OfferStatus.Unavailable);
+  });
 });

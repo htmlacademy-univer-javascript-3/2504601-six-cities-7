@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import {AppRoute} from '../../const';
 import {OfferPreview, PlaceCardType} from '../../types/offer';
 import BookmarkButton from '../bookmark-button/bookmark-button';
+import {capitalize} from '../../utils.ts';
 
 type PlaceCardProps = {
   offer: OfferPreview;
@@ -55,7 +56,7 @@ function PlaceCard({offer, cardType, onHover}: PlaceCardProps): JSX.Element {
         <h2 className="place-card__name">
           <Link to={offerLink}>{title}</Link>
         </h2>
-        <p className="place-card__type">{type}</p>
+        <p className="place-card__type">{capitalize(type)}</p>
       </div>
     </article>
   );

@@ -18,7 +18,7 @@ describe('Component: PlaceCard', () => {
 
     expect(screen.getByText('Canal view')).toBeInTheDocument();
     expect(screen.getByText('€132')).toBeInTheDocument();
-    expect(screen.getByText('apartment')).toBeInTheDocument();
+    expect(screen.getByText('Apartment')).toBeInTheDocument();
     expect(screen.getByAltText('Place image')).toHaveAttribute('src', offer.previewImage);
     expect(screen.getByRole('link', {name: 'Canal view'})).toHaveAttribute('href', `/offer/${offer.id}`);
   });

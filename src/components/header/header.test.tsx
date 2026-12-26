@@ -21,7 +21,7 @@ describe('Component: Header', () => {
     const favorites = [makeFakeOfferPreview({isFavorite: true}), makeFakeOfferPreview({isFavorite: true})];
     const {withStoreComponent} = withStore(<Header />, {
       [NameSpace.User]: {authorizationStatus: AuthorizationStatus.Auth, user},
-      [NameSpace.Data]: {offers: [], favorites, isOffersLoading: false},
+      [NameSpace.Data]: {offers: [], favorites, isOffersLoading: false, isOffersError: false},
     });
 
     render(withRouter(withStoreComponent));

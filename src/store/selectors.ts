@@ -22,3 +22,5 @@ export const getCityOffers = createSelector(
 
 export const getFavoriteOffers = (state: State) => state[NameSpace.Data].favorites;
 export const getFavoriteCount = (state: State) => state[NameSpace.Data].favorites.length;
+
+export const getOffersErrorStatus = (state: State) => state[NameSpace.Data].isOffersError;
